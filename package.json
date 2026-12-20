@@ -1,0 +1,14 @@
+{
+  "name": "victus-flow",
+  "version": "0.4.0",
+  "description": "VictusFlow — Local privacy-focused push-to-talk voice typing desktop app",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "python -m pytest -v"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  },
+  "private": true
+}

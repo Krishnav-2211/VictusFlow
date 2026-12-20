@@ -1,0 +1,153 @@
+@font-face {
+  font-family: "Satoshi";
+  src: url("../fonts/Satoshi-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../fonts/Satoshi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --bg: #17140f;
+  --surface: #211c15;
+  --surface-2: #1c1812;
+  --ink: #f3ede2;
+  --on-ink: #17140f;
+  --text: #e6dfd0;
+  --muted: #a09684;
+  --faint: #6e6555;
+  --border: #332b20;
+  --divider: #2a231a;
+  --hover: #2b241a;
+  --accent: #ff6a1f;
+  --accent-soft: #3a2212;
+  --ok: #4cc38a;
+  --warn: #e0a030;
+  --err: #ef5d4e;
+  --bar-alt: #3d3425;
+}
+
+[data-theme="carbon"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #11161d;
+  --ink: #f0f6fc;
+  --on-ink: #0d1117;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --faint: #5b6470;
+  --border: #262d36;
+  --divider: #1e242c;
+  --hover: #1f2630;
+  --accent: #2e9bff;
+  --accent-soft: #12263d;
+  --ok: #3fb950;
+  --warn: #d29922;
+  --err: #f85149;
+  --bar-alt: #2f3844;
+}
+
+[data-theme="pulse"] {
+  --bg: #0a0f0d;
+  --surface: #111a16;
+  --surface-2: #0d1511;
+  --ink: #e8fff3;
+  --on-ink: #0a0f0d;
+  --text: #d4efe0;
+  --muted: #7a9487;
+  --faint: #4d6358;
+  --border: #1c2b24;
+  --divider: #15211b;
+  --hover: #182720;
+  --accent: #19e68c;
+  --accent-soft: #0e2a1f;
+  --ok: #4ade80;
+  --warn: #facc15;
+  --err: #ff5d6c;
+  --bar-alt: #26382f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Satoshi", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dot.processing {
+  background: var(--warn);
+  animation: spin-pulse 0.8s ease-in-out infinite;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 86px;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+
+.bar {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: height 60ms ease-out;
+}
+
+.wave.processing .bar {
+  height: 4px;
+  opacity: 0.45;
+}
+
+@keyframes spin-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}

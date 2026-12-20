@@ -1,0 +1,48 @@
+{
+  "application": {
+    "name": "VictusFlow",
+    "version": "0.4.0"
+  },
+  "theme": "ember",
+  "hotkey": {
+    "default": "ctrl+shift+space",
+    "double_tap_lock": true
+  },
+  "audio": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width": 2,
+    "device": null,
+    "min_duration_seconds": 0.25
+  },
+  "whisper": {
+    "executable": "",
+    "model": "",
+    "threads": 8,
+    "language": "auto",
+    "timeout_seconds": 180
+  },
+  "transcription": {
+    "auto_insert": true,
+    "restore_clipboard": false,
+    "preserve_audio_on_error": true,
+    "delete_audio_after_success": true
+  },
+  "llm": {
+    "enabled": false,
+    "provider": "ollama",
+    "base_url": "http://localhost:11434",
+    "model": "llama3.2:3b",
+    "mode": "format",
+    "timeout_seconds": 45
+  },
+  "transforms": {
+    "enabled": true,
+    "prompt_hotkey": "ctrl+alt+1",
+    "polish_hotkey": "ctrl+alt+2",
+    "email_hotkey": "ctrl+alt+3"
+  },
+  "storage": {
+    "temp_dir": "storage/temp"
+  }
+}

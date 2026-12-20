@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VictusFlow Overlay</title>
+  <script>
+    (function () {
+      if (window.victusAPI && window.victusAPI.initialTheme) {
+        document.documentElement.dataset.theme = window.victusAPI.initialTheme;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <div class="pill" id="overlay-pill">
+    <span class="dot" id="overlay-dot"></span>
+    <span class="label" id="overlay-label">Listening...</span>
+    <div class="wave" aria-hidden="true">
+      <span class="bar"></span>
+      <span class="bar alt"></span>
+      <span class="bar"></span>
+      <span class="bar alt"></span>
+      <span class="bar"></span>
+    </div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>

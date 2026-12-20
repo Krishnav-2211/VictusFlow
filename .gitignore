@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Node / Electron
+node_modules/
+dist/
+out/
+
+# Testing & logs
+.pytest_cache/
+*.log
+
+# Personal data and local settings (never commit these)
+config/settings.json
+storage/history.json
+storage/temp/*.wav
+storage/temp/*.txt
+!storage/temp/.gitkeep
+
+# Whisper files you download yourself (large; get them from the links in README)
+engines/whisper/
+models/
+*.bin
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

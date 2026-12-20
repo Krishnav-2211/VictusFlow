@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VictusFlow</title>
+  <script>
+    (function () {
+      if (window.victusAPI && window.victusAPI.initialTheme) {
+        document.documentElement.dataset.theme = window.victusAPI.initialTheme;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VictusFlow">
+          <defs>
+            <linearGradient id="vf-g-v" x1="10" y1="24" x2="90" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0" style="stop-color:var(--accent,#ff6a1f)"/>
+              <stop offset="1" style="stop-color:var(--accent-2,#ffb020)"/>
+            </linearGradient>
+            <linearGradient id="vf-g-ribbon" x1="16" y1="50" x2="88" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0" style="stop-color:var(--accent,#ff6a1f);stop-opacity:.95"/>
+              <stop offset="1" style="stop-color:var(--accent-2,#ffb020);stop-opacity:.95"/>
+            </linearGradient>
+            <linearGradient id="vf-g-ring" x1="12" y1="20" x2="88" y2="80" gradientUnits="userSpaceOnUse">
+              <stop offset="0" style="stop-color:var(--accent,#ff6a1f)"/>
+              <stop offset="1" style="stop-color:var(--accent-2,#ffb020)"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="40" stroke="url(#vf-g-ring)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="168 12 52 12" transform="rotate(-62 50 50)" opacity=".75"/>
+          <path d="M7.5 25.5 L28 25.5 L50 72 L72 25.5 L92.5 25.5 L60 85.5 Q50 90.5 40 85.5 Z" fill="url(#vf-g-v)"/>
+          <g stroke="var(--on-glyph,#fff0dc)" stroke-width="2.8" stroke-linecap="round">
+            <path d="M50 22v24"/><path d="M45.5 25v18"/><path d="M54.5 25v18"/>
+            <path d="M41 28.5v11"/><path d="M59 28.5v11"/>
+            <path d="M36.5 31v6"/><path d="M63.5 31v6"/>
+          </g>
+          <path d="M16 58 C27 45 42 43 56 52 C68 60 82 61 87 52 C84 66 66 68 52 61 C40 55 27 55 16 58 Z" fill="url(#vf-g-ribbon)" stroke="var(--bg,#17140f)" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">VictusFlow</span>
+        <span class="brand-badge">v0.3</span>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home">Home</button>
+        <button class="nav-item" data-view="insights">Insights</button>
+        <button class="nav-item" data-view="dictionary">Dictionary</button>
+        <button class="nav-item" data-view="snippets">Snippets</button>
+        <button class="nav-item" data-view="style">Style</button>
+        <button class="nav-item" data-view="scratchpad">Scratchpad</button>
+        <button class="nav-item" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="pro-card">
+        <div class="pro-card-title">Local &amp; Private</div>
+        <span class="hotkey-pill" id="sidebar-hotkey">CTRL + SHIFT + SPACE</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-title" id="page-title">Home</h1>
+        <div class="status-chip">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Ready</span>
+        </div>
+      </header>
+
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+        <div class="card setup-banner" id="whisper-banner" hidden>
+          <div>
+            <div class="setting-label">Whisper is not set up yet</div>
+            <div class="setting-help">VictusFlow needs whisper-cli.exe and a Whisper model to transcribe. Set them up once in Settings.</div>
+          </div>
+          <button class="btn primary" id="whisper-banner-btn" type="button">Open Settings</button>
+        </div>
+
+        <div class="hero-banner">
+          <div>
+            <div class="hero-title">Speak. VictusFlow types.</div>
+            <div class="hero-sub">Hold your shortcut anywhere to dictate locally.</div>
+          </div>
+          <button class="btn primary" id="open-scratchpad-btn">Open Scratchpad</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card">
+            <div class="stat-label">Dictations</div>
+            <div class="stat-value" id="stat-count">0</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Words</div>
+            <div class="stat-value" id="stat-words">0</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Mode</div>
+            <div class="stat-value" id="stat-mode">Format</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Recent Activity</span>
+            <div style="display:flex; gap:8px;">
+              <input type="search" id="history-search" class="text-input" placeholder="Search..." style="width:190px;" />
+              <button class="btn danger" id="clear-history-btn">Clear</button>
+            </div>
+          </div>
+          <div id="recent-list" class="empty-state">No dictations yet.</div>
+        </div>
+      </section>
+
+      <!-- INSIGHTS -->
+      <section class="view" id="view-insights">
+        <div class="stats-grid">
+          <div class="card">
+            <div class="stat-label">Speaking Time</div>
+            <div class="stat-value" id="insight-duration">0s</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Avg Words / Clip</div>
+            <div class="stat-value" id="insight-avg">0</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Estimated WPM</div>
+            <div class="stat-value" id="insight-wpm">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Last 7 Dictations (Word Count)</div>
+          <div class="bars-row" id="insights-bars"></div>
+        </div>
+      </section>
+
+      <!-- DICTIONARY (UI-only) -->
+      <section class="view" id="view-dictionary">
+        <div class="card">
+          <div class="card-title">Personal Dictionary</div>
+          <div class="card-subtitle">Save custom terms and common mishearings for quick reference.</div>
+          <div class="inline-form">
+            <input id="dict-word" class="text-input" placeholder="Word (e.g. VictusFlow)" />
+            <input id="dict-misheard" class="text-input" placeholder="Sounds like (e.g. victus flow)" />
+            <button class="btn primary" id="dict-add">Add</button>
+          </div>
+          <div id="dict-list" class="empty-state">No dictionary entries yet.</div>
+        </div>
+      </section>
+
+      <!-- SNIPPETS (UI-only) -->
+      <section class="view" id="view-snippets">
+        <div class="card">
+          <div class="card-title">Snippets</div>
+          <div class="card-subtitle">Reusable text blocks you can copy in one click.</div>
+          <div class="stack-form">
+            <input id="snip-trigger" class="text-input" placeholder="Label (e.g. Email Signature)" />
+            <textarea id="snip-content" class="textarea-input" rows="3" placeholder="Snippet text..."></textarea>
+            <div><button class="btn primary" id="snip-add">Add Snippet</button></div>
+          </div>
+          <div id="snip-list" class="empty-state">No snippets yet.</div>
+        </div>
+      </section>
+
+      <!-- STYLE (UI-only) -->
+      <section class="view" id="view-style">
+        <div class="card">
+          <div class="card-title">Style Profiles</div>
+          <div class="card-subtitle">Organize preferred tone presets for different apps.</div>
+          <div class="inline-form">
+            <input id="style-app" class="text-input" placeholder="App (e.g. VS Code, Slack)" />
+            <input id="style-tone" class="text-input" placeholder="Tone (e.g. Concise, Casual)" />
+            <button class="btn primary" id="style-add">Add Profile</button>
+          </div>
+          <div id="style-list" class="empty-state">No style profiles yet.</div>
+        </div>
+      </section>
+
+      <!-- SCRATCHPAD (UI-only) -->
+      <section class="view" id="view-scratchpad">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Scratchpad</div>
+              <div class="card-subtitle" style="margin-bottom:0;">Click below, hold Ctrl+Shift+Space, and speak. Auto-saved locally.</div>
+            </div>
+          </div>
+          <textarea id="scratch" class="textarea-input" rows="15" placeholder="Click here and dictate or type..."></textarea>
+          <div class="scratch-footer">
+            <span class="scratch-meta" id="scratch-meta">0 words • Saved</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn primary" id="scratch-copy">Copy All</button>
+              <button class="btn danger" id="scratch-clear">Clear</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="card">
+          <div class="card-title">Appearance</div>
+          <div class="card-subtitle">Switch theme across dashboard, overlay, and tray icon.</div>
+          <div class="theme-picker">
+            <div class="setting-row">
+              <div class="setting-label">Color Theme</div>
+              <select id="theme-select" class="select-input">
+                <option value="ember">Ember</option>
+                <option value="carbon">Victus Carbon</option>
+                <option value="pulse">Neon Pulse</option>
+              </select>
+            </div>
+            <div class="swatch-grid">
+              <button type="button" class="theme-swatch" data-theme-id="ember">
+                <span class="swatch-dot" style="background: #ff6a1f"></span>
+                <span>Ember</span>
+              </button>
+              <button type="button" class="theme-swatch" data-theme-id="carbon">
+                <span class="swatch-dot" style="background: #2e9bff"></span>
+                <span>Victus Carbon</span>
+              </button>
+              <button type="button" class="theme-swatch" data-theme-id="pulse">
+                <span class="swatch-dot" style="background: #19e68c"></span>
+                <span>Neon Pulse</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Voice &amp; Whisper</div>
+          <div class="card-subtitle">VictusFlow looks for Whisper automatically on first launch. If it cannot find it, paste the paths below or use Browse.</div>
+          <div class="whisper-setup">
+            <div class="path-field">
+              <label class="setting-label" for="whisper-exe">Whisper engine <span class="setting-help">whisper-cli.exe</span></label>
+              <div class="path-row">
+                <input id="whisper-exe" class="text-input" type="text" spellcheck="false" autocomplete="off" placeholder="C:\path\to\whisper-cli.exe">
+                <button class="btn" id="whisper-exe-browse" type="button">Browse</button>
+              </div>
+              <div class="path-status" id="whisper-exe-status" role="status"></div>
+            </div>
+            <div class="path-field">
+              <label class="setting-label" for="whisper-model">Whisper model <span class="setting-help">ggml-base.bin or similar</span></label>
+              <div class="path-row">
+                <input id="whisper-model" class="text-input" type="text" spellcheck="false" autocomplete="off" placeholder="C:\path\to\ggml-base.bin">
+                <button class="btn" id="whisper-model-browse" type="button">Browse</button>
+              </div>
+              <div class="path-status" id="whisper-model-status" role="status"></div>
+            </div>
+            <div class="path-actions">
+              <button class="btn primary" id="whisper-detect" type="button">Auto-detect</button>
+              <button class="btn" id="whisper-test" type="button">Test engine</button>
+              <span class="path-status" id="whisper-action-result" role="status"></span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Language</div>
+            <select id="whisper-language" class="select-input">
+              <option value="auto">Auto</option>
+              <option value="en">English (en)</option>
+              <option value="hi">Hindi (hi)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Microphone</div>
+            <select id="audio-device" class="select-input">
+              <option value="">System Default</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Hands-Free Lock</div>
+              <div class="setting-help">Double-tap hotkey to lock; press once to stop.</div>
+            </div>
+            <input type="checkbox" id="double-tap-lock" class="toggle" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Selected-Text Transforms</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Enable Win+Alt+1 / 2 / 3</div>
+              <div class="setting-help">1: Prompt • 2: Polish • 3: Email-level polish</div>
+            </div>
+            <input type="checkbox" id="transforms-enabled" class="toggle" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">LLM Formatting (Ollama)</div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Enable Formatting</div>
+              <div class="setting-help">Punctuation &amp; structure without changing words.</div>
+            </div>
+            <input type="checkbox" id="llm-enabled" class="toggle" />
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Mode</div>
+            <select id="llm-mode" class="select-input">
+              <option value="format">Format</option>
+              <option value="raw">Raw</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Clipboard &amp; Insertion</div>
+          <div class="setting-row">
+            <div class="setting-label">Auto-Insert Text</div>
+            <input type="checkbox" id="auto-insert" class="toggle" />
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Restore Previous Clipboard</div>
+            <input type="checkbox" id="restore-clipboard" class="toggle" />
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

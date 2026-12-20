@@ -1,0 +1,4 @@
+sounddevice>=0.4.6,<1
+numpy>=1.26.0,<3
+pynput>=1.7.6,<2
+pywin32>=306
