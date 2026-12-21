@@ -47,11 +47,31 @@ jobs:
         run: |
           $ProgressPreference = 'SilentlyContinue'
           New-Item -ItemType Directory -Force -Path build/dl, build/bundle/engines/whisper, build/bundle/models | Out-Null
-          gh release download --repo ggml-org/whisper.cpp --pattern 'whisper-bin-x64.zip' --dir build/dl --clobber
-          Expand-Archive -Path build/dl/whisper-bin-x64.zip -DestinationPath build/dl/whisper -Force
+
+          # Find the newest whisper.cpp release that has a plain (CPU) Windows x64 build.
+          # The file name changes between releases, so match it by pattern.
+          $releases = gh api "repos/ggml-org/whisper.cpp/releases?per_page=20" | ConvertFrom-Json
+          $asset = $null
+          foreach ($r in $releases) {
+            if ($r.draft -or $r.prerelease) { continue }
+            $match = $r.assets | Where-Object { $_.name -match 'x64\.zip$' -and $_.name -match 'bin' -and $_.name -notmatch 'cublas|cuda|blas|vulkan|openblas' } | Select-Object -First 1
+            if ($match) { $asset = $match; Write-Host "Using whisper.cpp $($r.tag_name): $($match.name)"; break }
+          }
+          if (-not $asset) {
+            Write-Host "Assets seen in the latest releases:"
+            $releases | Select-Object -First 3 | ForEach-Object { Write-Host $_.tag_name; $_.assets | ForEach-Object { Write-Host "   $($_.name)" } }
+            throw "No CPU x64 Windows build of whisper.cpp was found."
+          }
+
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile build/dl/whisper.zip
+          Expand-Archive -Path build/dl/whisper.zip -DestinationPath build/dl/whisper -Force
           $exe = Get-ChildItem build/dl/whisper -Recurse -Filter whisper-cli.exe | Select-Object -First 1
-          if (-not $exe) { throw "whisper-cli.exe was not found in whisper-bin-x64.zip" }
+          if (-not $exe) {
+            Get-ChildItem build/dl/whisper -Recurse | Select-Object FullName
+            throw "whisper-cli.exe was not found inside $($asset.name)"
+          }
           Copy-Item -Path "$($exe.DirectoryName)\*" -Destination build/bundle/engines/whisper -Recurse -Force
+
           Invoke-WebRequest -Uri "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin" -OutFile build/bundle/models/ggml-base.bin
           Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ggml-org/whisper.cpp/HEAD/LICENSE" -OutFile build/bundle/engines/whisper/LICENSE-whisper.cpp.txt
           Invoke-WebRequest -Uri "https://raw.githubusercontent.com/openai/whisper/main/LICENSE" -OutFile build/bundle/models/LICENSE-openai-whisper.txt
