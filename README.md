@@ -12,6 +12,8 @@ Speech recognition runs on your own PC with [whisper.cpp](https://github.com/ggm
 - History, stats, scratchpad, dictionary and snippets in a dashboard.
 - Three themes: **Victus Carbon**, **Neon Pulse** and **Ember**.
 
+> **Just want the app?** Read the simple step-by-step guide: **[GET_STARTED.md](GET_STARTED.md)**. This page is the technical guide.
+
 > VictusFlow uses PieFlow's open-source interface as its starting point. See [Credits](#credits).
 
 ---

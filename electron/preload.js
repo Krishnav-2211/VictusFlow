@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld("victusAPI", {
   initialTheme,
   getSettings: () => ipcRenderer.invoke("get-settings"),
   saveSettings: (patch) => ipcRenderer.invoke("save-settings", patch),
+  getAppVersion: () => ipcRenderer.invoke("app-version"),
   getWhisperStatus: () => ipcRenderer.invoke("whisper-status"),
   detectWhisper: () => ipcRenderer.invoke("whisper-detect"),
   testWhisper: () => ipcRenderer.invoke("whisper-test"),

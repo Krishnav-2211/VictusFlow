@@ -446,6 +446,10 @@ function setupEvents() {
     document.getElementById("scratch").focus();
   });
 
+  window.victusAPI.getAppVersion().then((version) => {
+    document.getElementById("app-version").textContent = "v" + version;
+  }).catch(() => {});
+
   document.getElementById("whisper-exe").addEventListener("change", saveWhisperPaths);
   document.getElementById("whisper-model").addEventListener("change", saveWhisperPaths);
   document.getElementById("whisper-exe-browse").addEventListener("click", () => pickWhisperFile("executable", "whisper-exe"));

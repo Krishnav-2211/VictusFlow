@@ -287,6 +287,7 @@ ipcMain.handle("save-settings", async (_event, patch) => {
   return updated;
 });
 
+ipcMain.handle("app-version", () => app.getVersion());
 ipcMain.handle("whisper-status", () => sendBridgeCommand("whisper_status"));
 ipcMain.handle("whisper-detect", () => sendBridgeCommand("detect_whisper", {}, 30000));
 ipcMain.handle("whisper-test", () => sendBridgeCommand("test_whisper", {}, 30000));

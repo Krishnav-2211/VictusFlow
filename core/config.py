@@ -151,7 +151,7 @@ def load_settings(config_path: Path | None = None, base_dir: Path | None = None)
     settings = Settings(
         application=AppSettings(
             name=str(app_raw.get("name", "VictusFlow")),
-            version=str(app_raw.get("version", "0.5.0")),
+            version=str(app_raw.get("version", "0.5.1")),
         ),
         theme=str(raw.get("theme", "ember")).strip().lower() or "ember",
         hotkey=HotkeySettings(
