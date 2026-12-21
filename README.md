@@ -1,4 +1,16 @@
-# VictusFlow
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/00-readme-header.svg">
+  <img src="docs/svg/light/00-readme-header.svg" alt="VictusFlow: local voice typing for Windows">
+</picture>
+</h1>
+
+<a href="GET_STARTED.md">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/get-started-heading.svg">
+  <img src="docs/svg/light/get-started-heading.svg" alt="New to VictusFlow? Start with the visual guide">
+</picture>
+</a>
 
 **Local voice typing for Windows.** Hold a shortcut in any app, speak, release, and clean text appears at your cursor.
 Speech recognition runs on your own PC with [whisper.cpp](https://github.com/ggml-org/whisper.cpp). Your voice is never uploaded.
@@ -12,7 +24,7 @@ Speech recognition runs on your own PC with [whisper.cpp](https://github.com/ggm
 - History, stats, scratchpad, dictionary and snippets in a dashboard.
 - Three themes: **Victus Carbon**, **Neon Pulse** and **Ember**.
 
-> **Just want the app?** Read the simple step-by-step guide: **[GET_STARTED.md](GET_STARTED.md)**. This page is the technical guide.
+> **Just want the app?** Follow the simple picture-by-picture guide: **[GET_STARTED.md](GET_STARTED.md)**. This page is the technical guide for developers and advanced users.
 
 > VictusFlow uses PieFlow's open-source interface as its starting point. See [Credits](#credits).
 
@@ -38,6 +50,8 @@ Disk space: about 1 GB for the app and its packages, plus the model (75 MB to 3 
 ## Quick start
 
 ### Option 1: Installer (easiest)
+
+> Prefer pictures? The **[visual guide (GET_STARTED.md)](GET_STARTED.md)** shows every click.
 
 1. Open the **Releases** page of this repository and download **`VictusFlow-Setup-x.y.z.exe`**.
 2. Run it. Windows may show a blue **"Windows protected your PC"** screen because the installer is not code-signed (certificates cost money). Click **More info**, then **Run anyway**.
@@ -146,6 +160,8 @@ VictusFlow lives in the system tray. Closing the dashboard window keeps it runni
 
 ## Troubleshooting
 
+> Not a developer? The **[visual guide](GET_STARTED.md)** has simpler fixes, written in plain language.
+
 | Problem | What to do |
 | --- | --- |
 | "Whisper is not set up yet" | Open Settings > Voice & Whisper, press **Auto-detect** or set both paths, then **Test engine** |
@@ -189,6 +205,15 @@ The installer is built automatically on GitHub when a release is published (see 
 Most tests run anywhere. A few integration tests need Windows, Whisper, ffmpeg or Ollama and are skipped automatically when those are missing.
 
 ---
+
+## Code signing policy
+
+The Windows installer is currently **not code-signed**, so Windows SmartScreen and some browsers warn about new downloads until the file builds a reputation. VictusFlow is applying to the free [SignPath Foundation](https://signpath.org) open-source code signing program. Until it is approved, installers are unsigned.
+
+When signing is active, it applies only to installers built from this repository by GitHub Actions, and this section will carry the required notice: *"Free code signing provided by SignPath.io, certificate by SignPath Foundation."*
+
+- **Roles:** author, reviewer and approver: [Krishnav-2211](https://github.com/Krishnav-2211) (single maintainer).
+- **Privacy:** VictusFlow does not send your data to other systems. Speech recognition runs on your PC, and the optional Ollama connection stays on `localhost`.
 
 ## Credits
 

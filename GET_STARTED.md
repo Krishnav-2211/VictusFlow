@@ -1,4 +1,9 @@
-# VictusFlow: type with your voice
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/01-introduction.svg">
+  <img src="docs/svg/light/01-introduction.svg" alt="Get started with VictusFlow: a simple visual guide to your first dictation">
+</picture>
+</h1>
 
 Talk instead of typing, in almost any app on your Windows PC. It is free, it works without internet, and your voice never leaves your computer.
 
@@ -8,7 +13,12 @@ You only need three things: **download it, install it, and hold a shortcut while
 
 ---
 
-## 1. Download
+<h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/02-download.svg">
+  <img src="docs/svg/light/02-download.svg" alt="1. Download: get the installer from the official release page">
+</picture>
+</h2>
 
 1. Open the **[download page](https://github.com/Krishnav-2211/VictusFlow/releases/latest)**.
 2. Scroll down to **Assets** and click the file that looks like **`VictusFlow-Setup-0.5.1.exe`**. It is about 230 MB, so give it a minute. (Do not click "Source code". That is for programmers.)
@@ -27,7 +37,12 @@ Only continue if you downloaded it from the **[official download page](https://g
 - **Chrome:** open the downloads list (the download arrow at the top right), click the **three dots** next to the file, and choose **Keep**. If it asks again, choose **Keep anyway**.
 - **Edge:** open the downloads list, click the **three dots** next to the file, choose **Keep**, then **Show more** and **Keep anyway**.
 
-## 2. Install
+<h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/03-install.svg">
+  <img src="docs/svg/light/03-install.svg" alt="2. Install: a few clicks and you are ready to go">
+</picture>
+</h2>
 
 1. Double-click the file you downloaded.
 2. Windows may show a blue box that says **"Windows protected your PC"**. This is normal for apps made by independent creators, because Microsoft's seal of approval costs money. Click **More info**.
@@ -43,7 +58,12 @@ Only continue if you downloaded it from the **[official download page](https://g
 
 That is all. The speech engine is already included.
 
-## 3. Use it (the 10-second lesson)
+<h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/04-use-it.svg">
+  <img src="docs/svg/light/04-use-it.svg" alt="3. Use it: hold the shortcut, speak, and release">
+</picture>
+</h2>
 
 1. Click anywhere you can type: Notepad, WhatsApp Web, Word, an email, a search box.
 2. **Press and hold `Ctrl` + `Shift` + `Space`.**
@@ -67,7 +87,12 @@ Not sure where to try it first? Open **Scratchpad** in the VictusFlow window and
 
 ---
 
-## Make it yours
+<h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/05-make-it-yours.svg">
+  <img src="docs/svg/light/05-make-it-yours.svg" alt="Make it yours: choose your theme, language and microphone">
+</picture>
+</h2>
 
 Open **Settings** in the VictusFlow window.
 
@@ -89,7 +114,12 @@ VictusFlow keeps running quietly in the background. Look for its icon near the c
 
 ---
 
-## Questions people ask
+<h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/06-questions.svg">
+  <img src="docs/svg/light/06-questions.svg" alt="Questions people ask: quick answers before you get started">
+</picture>
+</h2>
 
 **Is it really free?**
 Yes.
@@ -117,7 +147,12 @@ Open **Windows Settings**, then **Apps**, then **Installed apps**, find **Victus
 
 ---
 
-## Something is not working?
+<h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/07-troubleshooting.svg">
+  <img src="docs/svg/light/07-troubleshooting.svg" alt="Something not working? A few quick checks to get you back on track">
+</picture>
+</h2>
 
 | What is happening | What to try |
 | --- | --- |
