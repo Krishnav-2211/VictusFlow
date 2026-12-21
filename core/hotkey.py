@@ -262,7 +262,7 @@ class PushToTalkHotkey:
 
 
 class GlobalShortcutSet:
-    """Monitors one-shot global shortcut bindings (e.g. Win+Alt+1/2/3)."""
+    """Monitors one-shot global shortcut bindings (e.g. Ctrl+Alt+1/2/3)."""
 
     def __init__(self, bindings: dict[str, Callable[[], None]]) -> None:
         self._bindings: list[tuple[frozenset[str], Callable[[], None]]] = [

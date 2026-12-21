@@ -11,17 +11,35 @@ You only need three things: **download it, install it, and hold a shortcut while
 ## 1. Download
 
 1. Open the **[download page](https://github.com/Krishnav-2211/VictusFlow/releases/latest)**.
-2. Scroll down to **Assets** and click the file that looks like **`VictusFlow-Setup-0.5.1.exe`**. (Do not click "Source code". That is for programmers.)
+2. Scroll down to **Assets** and click the file that looks like **`VictusFlow-Setup-0.5.1.exe`**. It is about 230 MB, so give it a minute. (Do not click "Source code". That is for programmers.)
 3. If your browser asks whether to keep the file, choose **Keep**.
 
+![The Assets list on the download page, with the installer file highlighted](docs/images/download-assets.png)
+
 Works on Windows 10 and 11 (64-bit).
+
+### If your browser says the file might be dangerous
+
+Chrome and Edge may say the file "isn't commonly downloaded" or "may be dangerous". This happens because VictusFlow is a new app made by an independent creator, and the installer does not have Microsoft's paid certificate yet. The file is not harmful, and you can check that by reading the code on the [GitHub page](https://github.com/Krishnav-2211/VictusFlow).
+
+Only continue if you downloaded it from the **[official download page](https://github.com/Krishnav-2211/VictusFlow/releases/latest)**. Then:
+
+- **Chrome:** open the downloads list (the download arrow at the top right), click the **three dots** next to the file, and choose **Keep**. If it asks again, choose **Keep anyway**.
+- **Edge:** open the downloads list, click the **three dots** next to the file, choose **Keep**, then **Show more** and **Keep anyway**.
 
 ## 2. Install
 
 1. Double-click the file you downloaded.
-2. Windows may show a blue box that says **"Windows protected your PC"**. This is normal for apps made by independent creators, because Microsoft's seal of approval costs money. Click **More info**, then **Run anyway**.
-3. Follow the installer (Next, then Install). It takes about a minute.
-4. Open **VictusFlow** from the Start menu or the desktop icon.
+2. Windows may show a blue box that says **"Windows protected your PC"**. This is normal for apps made by independent creators, because Microsoft's seal of approval costs money. Click **More info**.
+
+   ![Windows protected your PC screen with More info highlighted](docs/images/smartscreen-1.png)
+
+3. Then click **Run anyway**.
+
+   ![The same screen after clicking More info, with Run anyway highlighted](docs/images/smartscreen-2.png)
+
+4. Follow the installer (Next, then Install). It takes about a minute.
+5. Open **VictusFlow** from the Start menu or the desktop icon.
 
 That is all. The speech engine is already included.
 
@@ -29,10 +47,21 @@ That is all. The speech engine is already included.
 
 1. Click anywhere you can type: Notepad, WhatsApp Web, Word, an email, a search box.
 2. **Press and hold `Ctrl` + `Shift` + `Space`.**
-3. Start talking. A small bar appears with moving lines. That means it is listening.
-4. **Let go.** After a moment, your words appear where your cursor is.
+3. Start talking. A small bar appears at the bottom of the screen with moving lines. That means it is listening.
 
-**Hands-free:** double-tap the shortcut to keep listening without holding the keys. Press it once more to stop.
+   ![A blank Notepad with the VictusFlow listening bar at the bottom](docs/images/notepad-listening.png)
+
+4. **Let go.** The bar changes to **Transcribing...** for a moment.
+
+   | Listening | Transcribing |
+   | --- | --- |
+   | ![The listening bar with moving lines](docs/images/pill-listening.png) | ![The Transcribing bar](docs/images/pill-transcribing.png) |
+
+5. Your words appear where your cursor is, with punctuation added.
+
+   ![Notepad with the spoken sentence typed in](docs/images/notepad-result.png)
+
+**Hands-free:** double-tap the shortcut to keep listening without holding the keys. The bar says **Hands-free** while it listens. Press the shortcut once more to stop. (The screenshots above were taken in hands-free mode.)
 
 Not sure where to try it first? Open **Scratchpad** in the VictusFlow window and talk there.
 
@@ -40,13 +69,23 @@ Not sure where to try it first? Open **Scratchpad** in the VictusFlow window and
 
 ## Make it yours
 
-Open **Settings** in the VictusFlow window:
+Open **Settings** in the VictusFlow window.
 
-- **Language:** Auto, English or Hindi.
-- **Microphone:** pick the one you actually use if the default is wrong.
-- **Appearance:** choose a color theme (Victus Carbon, Neon Pulse or Ember).
+**Appearance:** pick a color theme. There are three: Ember (orange), Victus Carbon (blue) and Neon Pulse (green). The whole app, the recording bar, and the icon near the clock change together.
 
-VictusFlow keeps running quietly in the background. Look for its icon near the clock at the bottom right of your screen. Closing the window does not stop dictation. Right-click the icon and choose **Quit VictusFlow** when you want to close it completely.
+![The Appearance section of Settings with the three themes](docs/images/settings-themes.png)
+
+![The three themes side by side: Ember, Victus Carbon and Neon Pulse](docs/images/themes.png)
+
+**Voice & Whisper:** choose your **Language** (Auto, English or Hindi) and your **Microphone**. If the words come out wrong, check these two first.
+
+This is also where you can see VictusFlow's speech engine. Both lines should say a green **Found**. If one does not, press **Auto-detect**, and use **Test engine** to double-check.
+
+![Voice and Whisper settings: the speech engine and model are found, plus language and microphone](docs/images/settings-voice.png)
+
+VictusFlow keeps running quietly in the background. Look for its icon near the clock at the bottom right of your screen (you may need to click the small arrow to see hidden icons). Closing the window does not stop dictation. Right-click the icon and choose **Quit VictusFlow** when you want to close it completely.
+
+![The VictusFlow icon in the hidden icons area, with Open and Quit options](docs/images/tray-menu.png)
 
 ---
 
