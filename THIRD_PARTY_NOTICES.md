@@ -40,11 +40,16 @@ The Satoshi typeface by Indian Type Foundry, distributed through Fontshare, is
 bundled in `renderer/fonts` and used under the Fontshare free font license. See
 https://www.fontshare.com for the license terms.
 
+## Included in the Windows installer
+
+The installer bundles these so VictusFlow works right after installing. Their own
+license texts are included next to them (`engines/whisper/LICENSE-whisper.cpp.txt` and
+`models/LICENSE-openai-whisper.txt` in the app's resources folder).
+
+- **whisper.cpp** (`whisper-cli.exe` and its DLLs), MIT License: https://github.com/ggml-org/whisper.cpp
+- **Whisper `base` model** (`ggml-base.bin`, converted for whisper.cpp), originally released by OpenAI under the MIT License: https://github.com/openai/whisper
+- **Electron**, MIT License, and the packaging tools **PyInstaller** and **electron-builder**.
+
 ## Not included, used at runtime
 
-These are not part of this repository. You download them separately.
-
-- **whisper.cpp** (`whisper-cli.exe`), MIT License: https://github.com/ggml-org/whisper.cpp
-- **Whisper models** (`ggml-*.bin`), originally released by OpenAI under the MIT License.
-- **Electron**, MIT License: installed by `npm install`.
 - **Ollama** (optional), MIT License: https://ollama.com

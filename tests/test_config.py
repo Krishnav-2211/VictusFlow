@@ -54,3 +54,11 @@ def test_bad_numbers_still_raise(tmp_path: Path) -> None:
     cfg.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ConfigError):
         load_settings(base_dir=tmp_path)
+
+
+def test_first_run_can_copy_default_from_another_folder(tmp_path: Path) -> None:
+    bundled = tmp_path / "resources" / "config"
+    write_default(bundled)
+    user_cfg = tmp_path / "appdata" / "config" / "settings.json"
+    ensure_user_config(user_cfg, bundled / "settings.default.json")
+    assert user_cfg.is_file()

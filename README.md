@@ -35,6 +35,18 @@ Disk space: about 1 GB for the app and its packages, plus the model (75 MB to 3 
 
 ## Quick start
 
+### Option 1: Installer (easiest)
+
+1. Open the **Releases** page of this repository and download **`VictusFlow-Setup-x.y.z.exe`**.
+2. Run it. Windows may show a blue **"Windows protected your PC"** screen because the installer is not code-signed (certificates cost money). Click **More info**, then **Run anyway**.
+3. Start **VictusFlow** from the Start menu. Whisper and the `base` model are already included, so it works right away. Click into any text field, **hold `Ctrl + Shift + Space`**, speak, and release.
+
+You do not need Python or Node.js for the installer. Your settings and history are stored in `%APPDATA%\VictusFlow`, and they are kept when you update or uninstall.
+
+Want a bigger or different model? Download it (see the table below) and point to it in **Settings > Voice & Whisper**.
+
+### Option 2: Run from source
+
 1. **Download** the latest release from the Releases page of this repository, or clone it, and unzip it somewhere (for example `C:\VictusFlow`).
 2. **Run `setup.bat`** (double-click). It creates a Python environment, installs the Python packages, and installs the app packages.
 3. **Get Whisper** (one time, see the next section): the engine and one model.
@@ -52,9 +64,9 @@ npm start
 
 ---
 
-## Getting Whisper
+## Getting Whisper (source version only)
 
-VictusFlow does not bundle Whisper. You need two files.
+The installer already includes Whisper and the `base` model. When you run from source, VictusFlow does not bundle them and you need two files.
 
 ### 1. The engine: `whisper-cli.exe`
 
@@ -125,8 +137,8 @@ VictusFlow lives in the system tray. Closing the dashboard window keeps it runni
 
 - Audio is recorded on your PC and sent only to the local `whisper-cli.exe`. The temporary recording is deleted after a successful transcription.
 - There is no cloud service, account or telemetry. The only network traffic is to Ollama on `localhost`, and only if you enable it.
-- Your dictation history is stored in `storage\history.json` on your PC. You can delete entries or clear everything from the History page.
-- Your personal settings are stored in `config\settings.json`. This file and your history are listed in `.gitignore` so they are never committed.
+- Your dictation history is stored in `storage\history.json` on your PC (installer version: in `%APPDATA%\VictusFlow`). You can delete entries or clear everything from the History page.
+- Your personal settings are stored in `config\settings.json` (installer version: `%APPDATA%\VictusFlow\config\settings.json`, history in `%APPDATA%\VictusFlow\storage`). This file and your history are listed in `.gitignore` so they are never committed.
 
 ---
 
@@ -142,7 +154,7 @@ VictusFlow lives in the system tray. Closing the dashboard window keeps it runni
 | Shortcut does nothing | Another program may use the same shortcut. Change it in `config\settings.json` (`hotkey.default`) and restart |
 | App does not start after install | Run `setup.bat` again and read the messages. Check that `node --version` and `py -3 --version` work in a terminal |
 
-A recording that could not be transcribed is kept in `storage\temp\` so you do not lose it. Transcripts that could not be typed are saved there as `recovered_transcript_*.txt`.
+A recording that could not be transcribed is kept in the `storage\temp` folder (installer version: inside `%APPDATA%\VictusFlow`) so you do not lose it. Transcripts that could not be typed are saved there as `recovered_transcript_*.txt`.
 
 ---
 
@@ -157,6 +169,8 @@ electron/              Electron main process, preload bridge, tray
 renderer/              Dashboard and recording overlay (HTML, CSS, JS)
 config/                settings.default.json (template). settings.json is created on first run
 tests/                 Automated tests
+assets/                Tray icons and the app icon
+.github/workflows/     Builds the Windows installer when a release is published
 ```
 
 ## Development
@@ -165,6 +179,10 @@ tests/                 Automated tests
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 npm test
 ```
+
+### Building the installer
+
+The installer is built automatically on GitHub when a release is published (see `.github/workflows/release.yml`). It packages the Python backend with PyInstaller, downloads whisper.cpp and the `base` model, and wraps everything with electron-builder. You can also start the build by hand from the **Actions** tab.
 
 Most tests run anywhere. A few integration tests need Windows, Whisper, ffmpeg or Ollama and are skipped automatically when those are missing.
 

@@ -16,9 +16,13 @@ import json
 import os
 import shutil
 import subprocess
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
+
+# Where to look: one folder, or several (your data folder first, then the app's bundled files).
+Roots = Path | Sequence[Path]
 
 EXE_NAMES = ("whisper-cli.exe", "whisper-cli")
 
@@ -66,13 +70,19 @@ def clean_user_path(raw: object) -> str:
     return os.path.expandvars(os.path.expanduser(text))
 
 
-def resolve_setting_path(value: object, project_root: Path) -> Path | None:
-    """Turn a settings value into an absolute path (relative = inside the project)."""
+def _as_roots(roots: Roots) -> list[Path]:
+    if isinstance(roots, Path):
+        return [roots]
+    return [Path(r) for r in roots]
+
+
+def resolve_setting_path(value: object, project_root: Roots) -> Path | None:
+    """Turn a settings value into an absolute path (relative = inside the first root)."""
     text = clean_user_path(value)
     if not text:
         return None
     path = Path(text)
-    return path if path.is_absolute() else (project_root / path)
+    return path if path.is_absolute() else (_as_roots(project_root)[0] / path)
 
 
 def _unique(paths: list[Path]) -> list[Path]:
@@ -96,12 +106,10 @@ def _with_subfolders(bases: list[Path]) -> list[Path]:
     return _unique(expanded)
 
 
-def executable_search_dirs(project_root: Path) -> list[Path]:
-    bases: list[Path] = [
-        project_root / "engines" / "whisper",
-        project_root / "whisper",
-        project_root / "bin",
-    ]
+def executable_search_dirs(project_root: Roots) -> list[Path]:
+    bases: list[Path] = []
+    for root in _as_roots(project_root):
+        bases += [root / "engines" / "whisper", root / "whisper", root / "bin"]
     local = os.environ.get("LOCALAPPDATA")
     if local:
         bases += [
@@ -115,12 +123,10 @@ def executable_search_dirs(project_root: Path) -> list[Path]:
     return _with_subfolders(bases)
 
 
-def model_search_dirs(project_root: Path, executable: Path | None = None) -> list[Path]:
-    dirs: list[Path] = [
-        project_root / "models",
-        project_root / "engines" / "whisper-model",
-        project_root / "engines" / "models",
-    ]
+def model_search_dirs(project_root: Roots, executable: Path | None = None) -> list[Path]:
+    dirs: list[Path] = []
+    for root in _as_roots(project_root):
+        dirs += [root / "models", root / "engines" / "whisper-model", root / "engines" / "models"]
     local = os.environ.get("LOCALAPPDATA")
     if local:
         dirs += [
@@ -140,7 +146,7 @@ def model_search_dirs(project_root: Path, executable: Path | None = None) -> lis
 # --------------------------------------------------------------------------- #
 
 
-def find_whisper_executable(project_root: Path) -> Path | None:
+def find_whisper_executable(project_root: Roots) -> Path | None:
     """Return the first whisper-cli executable found, or None."""
     for directory in executable_search_dirs(project_root):
         for name in EXE_NAMES:
@@ -179,7 +185,7 @@ def best_model_in(directory: Path) -> Path | None:
     return min(models, key=_model_rank) if models else None
 
 
-def find_whisper_model(project_root: Path, executable: Path | None = None) -> Path | None:
+def find_whisper_model(project_root: Roots, executable: Path | None = None) -> Path | None:
     """Return the best ggml model found in the usual folders, or None."""
     candidates: list[Path] = []
     for directory in model_search_dirs(project_root, executable):
@@ -274,7 +280,7 @@ def run_executable_check(value: object, timeout: float = 10.0) -> PathCheck:
     return PathCheck(checked.path, False, f"whisper-cli.exe exited with code {completed.returncode}.")
 
 
-def whisper_status(whisper_cfg: dict[str, Any], project_root: Path) -> dict[str, Any]:
+def whisper_status(whisper_cfg: dict[str, Any], project_root: Roots) -> dict[str, Any]:
     """Status of both paths as plain data for the UI."""
     exe_path = resolve_setting_path(whisper_cfg.get("executable"), project_root)
     model_path = resolve_setting_path(whisper_cfg.get("model"), project_root)
@@ -292,7 +298,7 @@ def whisper_status(whisper_cfg: dict[str, Any], project_root: Path) -> dict[str,
 # --------------------------------------------------------------------------- #
 
 
-def autodetect_into_config(config_path: Path, project_root: Path, force: bool = False) -> dict[str, bool]:
+def autodetect_into_config(config_path: Path, project_root: Roots, force: bool = False) -> dict[str, bool]:
     """Fill ``whisper.executable`` / ``whisper.model`` in settings.json.
 
     By default only a missing or invalid path is replaced. With ``force=True`` a

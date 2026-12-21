@@ -4,10 +4,19 @@ const fs = require("fs");
 const { spawn } = require("child_process");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");
-const SETTINGS_PATH = path.join(PROJECT_ROOT, "config", "settings.json");
-const DEFAULT_SETTINGS_PATH = path.join(PROJECT_ROOT, "config", "settings.default.json");
+
+// Installed app: code is inside app.asar, the Python backend and bundled Whisper are in
+// the resources folder, and the user's settings/history live in AppData.
+// Running from source (npm start): everything is the project folder.
+const IS_PACKAGED = app.isPackaged;
+const RESOURCES_DIR = IS_PACKAGED ? process.resourcesPath : PROJECT_ROOT;
+const DATA_DIR = IS_PACKAGED ? app.getPath("userData") : PROJECT_ROOT;
+
+const SETTINGS_PATH = path.join(DATA_DIR, "config", "settings.json");
+const DEFAULT_SETTINGS_PATH = path.join(RESOURCES_DIR, "config", "settings.default.json");
 const PYTHON_EXE = path.join(PROJECT_ROOT, ".venv", "Scripts", "python.exe");
 const BRIDGE_SCRIPT = path.join(PROJECT_ROOT, "backend_bridge.py");
+const BACKEND_EXE = path.join(process.resourcesPath || "", "backend", "victusflow-backend.exe");
 
 const VALID_THEMES = new Set(["ember", "carbon", "pulse"]);
 const THEME_BG = {
@@ -87,11 +96,27 @@ function sendBridgeCommand(cmd, extra = {}, timeoutMs = 10000) {
 }
 
 function startPythonBridge() {
-  const exe = fs.existsSync(PYTHON_EXE) ? PYTHON_EXE : "python";
-  pythonProc = spawn(exe, [BRIDGE_SCRIPT], {
-    cwd: PROJECT_ROOT,
-    env: { ...process.env, PYTHONUNBUFFERED: "1" },
+  let exe;
+  let args;
+  if (IS_PACKAGED) {
+    exe = BACKEND_EXE;
+    args = [];
+  } else {
+    exe = fs.existsSync(PYTHON_EXE) ? PYTHON_EXE : "python";
+    args = [BRIDGE_SCRIPT];
+  }
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  pythonProc = spawn(exe, args, {
+    cwd: DATA_DIR,
+    env: {
+      ...process.env,
+      PYTHONUNBUFFERED: "1",
+      PYTHONIOENCODING: "utf-8",
+      VICTUSFLOW_APP_ROOT: RESOURCES_DIR,
+      VICTUSFLOW_DATA_DIR: DATA_DIR,
+    },
     stdio: ["pipe", "pipe", "pipe"],
+    windowsHide: true,
   });
 
   let stdoutBuffer = "";

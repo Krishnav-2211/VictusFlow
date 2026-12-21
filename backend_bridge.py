@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import sys
 import threading
 import uuid
@@ -33,23 +34,30 @@ from engines.whisper_engine import WhisperEngine
 logging.basicConfig(level=logging.WARNING)
 logger = logging.getLogger("victusflow.bridge")
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-CONFIG_PATH = PROJECT_ROOT / "config" / "settings.json"
+# APP_ROOT holds files shipped with the app (default settings, bundled Whisper).
+# DATA_ROOT holds the user's own files (settings, history, temp recordings).
+# Running from source, both are the project folder. The installed app sets
+# VICTUSFLOW_APP_ROOT / VICTUSFLOW_DATA_DIR so data lives in AppData.
+APP_ROOT = Path(os.environ.get("VICTUSFLOW_APP_ROOT") or Path(__file__).resolve().parent)
+DATA_ROOT = Path(os.environ.get("VICTUSFLOW_DATA_DIR") or APP_ROOT)
+SEARCH_ROOTS = [DATA_ROOT] if DATA_ROOT == APP_ROOT else [DATA_ROOT, APP_ROOT]
+CONFIG_PATH = DATA_ROOT / "config" / "settings.json"
+DEFAULT_CONFIG_PATH = APP_ROOT / "config" / "settings.default.json"
 
 
 class VictusBridge:
     """Runs push-to-talk engine and communicates with Electron via stdin/stdout JSON lines."""
 
     def __init__(self) -> None:
-        ensure_user_config(CONFIG_PATH)
+        ensure_user_config(CONFIG_PATH, DEFAULT_CONFIG_PATH)
         try:
             # First run (or broken paths): look for whisper-cli.exe and a model automatically.
-            autodetect_into_config(CONFIG_PATH, PROJECT_ROOT)
+            autodetect_into_config(CONFIG_PATH, SEARCH_ROOTS)
         except Exception:
             logger.exception("Whisper auto-detect failed")
-        self.settings: Settings = load_settings(CONFIG_PATH, PROJECT_ROOT)
+        self.settings: Settings = load_settings(CONFIG_PATH, DATA_ROOT)
         self.settings.temp_dir.mkdir(parents=True, exist_ok=True)
-        self.history = HistoryStore(PROJECT_ROOT / "storage" / "history.json")
+        self.history = HistoryStore(DATA_ROOT / "storage" / "history.json")
 
         self._write_lock = threading.Lock()
         self._state_lock = threading.Lock()
@@ -117,7 +125,7 @@ class VictusBridge:
     WHISPER_NOT_READY = "Whisper is not set up yet. Open Settings > Voice & Whisper."
 
     def _whisper_ready(self) -> bool:
-        if whisper_status(self._read_raw_settings().get("whisper", {}), PROJECT_ROOT)["ready"]:
+        if whisper_status(self._read_raw_settings().get("whisper", {}), SEARCH_ROOTS)["ready"]:
             return True
         self.emit({"event": "status", "state": "error", "message": self.WHISPER_NOT_READY})
         return False
@@ -296,7 +304,7 @@ class VictusBridge:
                 raw[key] = value
 
         CONFIG_PATH.write_text(json.dumps(raw, indent=2), encoding="utf-8")
-        self.settings = load_settings(CONFIG_PATH, PROJECT_ROOT)
+        self.settings = load_settings(CONFIG_PATH, DATA_ROOT)
 
         self.recorder.device = self.settings.audio.device
         self._sync_engine_paths()
@@ -308,16 +316,16 @@ class VictusBridge:
 
     def _detect_whisper(self) -> dict[str, Any]:
         """Auto-detect button: replace the paths with whatever was found."""
-        changed = autodetect_into_config(CONFIG_PATH, PROJECT_ROOT, force=True)
-        self.settings = load_settings(CONFIG_PATH, PROJECT_ROOT)
+        changed = autodetect_into_config(CONFIG_PATH, SEARCH_ROOTS, force=True)
+        self.settings = load_settings(CONFIG_PATH, DATA_ROOT)
         self._sync_engine_paths()
         raw = self._read_raw_settings()
-        status = whisper_status(raw.get("whisper", {}), PROJECT_ROOT)
+        status = whisper_status(raw.get("whisper", {}), SEARCH_ROOTS)
         return {"settings": raw, "status": status, "changed": changed}
 
     def _test_whisper(self) -> dict[str, Any]:
         raw = self._read_raw_settings().get("whisper", {})
-        status = whisper_status(raw, PROJECT_ROOT)
+        status = whisper_status(raw, SEARCH_ROOTS)
         if not status["model"]["ok"]:
             return {"ok": False, "message": "Model: " + status["model"]["message"]}
         result = run_executable_check(status["executable"]["path"])
@@ -333,7 +341,7 @@ class VictusBridge:
             elif cmd == "update_settings":
                 data = self._apply_settings_update(cmd_obj.get("settings", {}))
             elif cmd == "whisper_status":
-                data = whisper_status(self._read_raw_settings().get("whisper", {}), PROJECT_ROOT)
+                data = whisper_status(self._read_raw_settings().get("whisper", {}), SEARCH_ROOTS)
             elif cmd == "detect_whisper":
                 data = self._detect_whisper()
             elif cmd == "test_whisper":
@@ -364,7 +372,7 @@ class VictusBridge:
             {
                 "event": "ready",
                 "settings": self._read_raw_settings(),
-                "whisper": whisper_status(self._read_raw_settings().get("whisper", {}), PROJECT_ROOT),
+                "whisper": whisper_status(self._read_raw_settings().get("whisper", {}), SEARCH_ROOTS),
                 "history": self.history.list(),
             }
         )
@@ -391,6 +399,13 @@ class VictusBridge:
 
 
 def main() -> int:
+    # The UI talks to us in UTF-8 JSON. Without this, Windows may use a legacy code page
+    # for the pipes and break non-English text (for example Hindi transcripts).
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     try:
         bridge = VictusBridge()
     except ConfigError as exc:

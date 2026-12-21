@@ -168,3 +168,15 @@ def test_autodetect_nothing_found_changes_nothing(tmp_path: Path) -> None:
     cfg = project / "config" / "settings.json"
     write_config(cfg)
     assert wl.autodetect_into_config(cfg, project, force=True) == {"executable": False, "model": False}
+
+
+def test_search_uses_several_roots_data_folder_first(tmp_path: Path) -> None:
+    data, app = tmp_path / "data", tmp_path / "app"
+    bundled_exe = make_exe(app / "engines" / "whisper" / "whisper-cli.exe")
+    bundled_model = make_model(app / "models" / "ggml-base.bin")
+    # Only the bundled copy exists: it is found through the second root.
+    assert wl.find_whisper_executable([data, app]) == bundled_exe
+    assert wl.find_whisper_model([data, app]) == bundled_model
+    # A copy the user adds to the data folder wins over the bundled one.
+    own_exe = make_exe(data / "engines" / "whisper" / "whisper-cli.exe")
+    assert wl.find_whisper_executable([data, app]) == own_exe

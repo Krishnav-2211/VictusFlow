@@ -91,14 +91,16 @@ def _require_dict(data: dict[str, Any], key: str) -> dict[str, Any]:
     return val
 
 
-def ensure_user_config(cfg_path: Path) -> None:
+def ensure_user_config(cfg_path: Path, default_path: Path | None = None) -> None:
     """Create ``settings.json`` from ``settings.default.json`` on first run.
 
-    ``settings.json`` is personal (paths, theme) and is not stored in git.
+    ``settings.json`` is personal (paths, theme) and is not stored in git. In the
+    installed app it lives in the user's AppData folder while the default template
+    is bundled with the app, so the template location can be passed in.
     """
     if cfg_path.is_file():
         return
-    default_path = cfg_path.with_name("settings.default.json")
+    default_path = default_path or cfg_path.with_name("settings.default.json")
     if default_path.is_file():
         cfg_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(default_path, cfg_path)
@@ -149,7 +151,7 @@ def load_settings(config_path: Path | None = None, base_dir: Path | None = None)
     settings = Settings(
         application=AppSettings(
             name=str(app_raw.get("name", "VictusFlow")),
-            version=str(app_raw.get("version", "0.4.0")),
+            version=str(app_raw.get("version", "0.5.0")),
         ),
         theme=str(raw.get("theme", "ember")).strip().lower() or "ember",
         hotkey=HotkeySettings(
