@@ -7,7 +7,7 @@
 
 <a href="GET_STARTED.md">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/get-started-heading.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/svg/light/get-started-heading.png">
   <img src="docs/svg/light/get-started-heading.png" alt="New to VictusFlow? Start with the visual guide">
 </picture>
 </a>
